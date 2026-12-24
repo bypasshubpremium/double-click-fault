@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Find a worn mouse button that double-clicks on its own, and a wheel that jumps backwards.">
+  <title>Double click fault test</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Double click fault test</h1>
+    <p class="intro">Click in the box slowly, about once a second. Do not double click.</p>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+    <div class="bench">
+      <section class="buttons" aria-labelledby="buttons-title">
+        <h2 id="buttons-title">Buttons</h2>
+        <div id="pad" class="pad">Click here, slowly, with each mouse button</div>
+        <p id="touch-note" class="touch-note" role="status" hidden>This checks mouse buttons. A finger tap is not counted.</p>
+        <div id="rows"></div>
+        <button type="button" id="clear-clicks">Clear clicks</button>
+      </section>
+      <section class="scroll" aria-labelledby="wheel-title">
+        <h2 id="wheel-title">Wheel</h2>
+        <p>Roll one way only, a notch at a time. Pause for two seconds, or clear, before rolling the other way.</p>
+        <div id="wheel-area" class="wheel-area">Roll the wheel over this box</div>
+        <p id="wheel-count" class="facts">Steps: 0. Wrong way: 0.</p>
+        <p id="wheel-verdict" class="verdict" role="status"></p>
+        <ol id="tape" class="tape" aria-label="Latest wheel steps, newest last"></ol>
+        <button type="button" id="clear-wheel">Clear wheel</button>
+      </section>
+    </div>
+    <h2>How it decides</h2>
+    <p class="prose">It times the gap from letting go of a button to the next press of the same button. When you click about once a second, that gap is hundreds of milliseconds. A press that arrives under 80 ms after letting go is almost certainly the switch bouncing. A fast double click by hand looks much the same, which is why you need to click slowly. One short gap can be a slip; two or more make the button suspect.</p>
+  </main>
+</body>
+</html>
